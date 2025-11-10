@@ -6,10 +6,9 @@ public class BankovniUcet {
     private String majitel;
     private double stavUctu;
 
-    public BankovniUcet(String cisloUctu, double sravUctu, String majitel) {
+    public BankovniUcet(String cisloUctu, String majitel) {
         this.cisloUctu = cisloUctu;
         this.majitel = majitel;
-        this.stavUctu = 0;
     }
 
     public String getCisloUctu() {
@@ -24,6 +23,10 @@ public class BankovniUcet {
         return stavUctu;
     }
 
+    public void setStavUctu(double stavUctu) {
+        this.stavUctu = stavUctu;
+    }
+
     public void setMajitel(String majitel) {
         this.majitel = majitel;
     }
@@ -33,6 +36,13 @@ public class BankovniUcet {
         stavUctu += castka;
         return true;
     }
+
+    public boolean vyber(double castka){
+        if (castka < 0 && stavUctu <= castka) return false;
+        stavUctu -= castka;
+        return false;
+    }
+
 
     public void vypisInfo(){
         System.out.println("Číslo účtu: " + cisloUctu);

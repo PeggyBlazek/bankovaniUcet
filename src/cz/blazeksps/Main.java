@@ -2,15 +2,22 @@ package cz.blazeksps;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
-        BankovniUcet bu01 = new BankovniUcet("121-25698172/0100",0 , "blazek");
+
+        BankovniUcet bu01 = new BankovniUcet("121-25698172/0100","blazek");
         bu01.vypisInfo();
         bu01.uloz(50);
         bu01.vypisInfo();
+        bu01.vyber(20);
+        bu01.vypisInfo();
 
-        BankovniUcet bu02 = new BankovniUcet("121-2412412521/0100",0, "pepa");
-        bu02.vypisInfo();
-        bu02.uloz(2010);
-        bu02.vypisInfo();
+        UcetPlaceni up01 = new UcetPlaceni("121-255746321/0100", "blazek" , 2);
+        up01.uloz(2000);
+        up01.vypisInfo();
+        up01.vyber(2000);
+        up01.vypisInfo();
+        up01.uloz(100);
+
+
+
     }
 }
